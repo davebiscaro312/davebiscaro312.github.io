@@ -2,28 +2,26 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout concept: a dispatch-desk portfolio. Wide left column of work, narrow
-   right rail of labels. Hazard-yellow highlighter marks the few things that matter. */
+/* Layout concept: a warm editorial portfolio. Wide column of work, narrow rail of labels.
+   Beige ground, light-orange highlighter, arch-shaped portrait. */
 :root{
-  --bg:#EDF0F3;          /* cool slate-white */
-  --surface:#F8FAFB;
-  --ink:#10242C;         /* deep teal ink */
-  --muted:#4D626B;
-  --line:#CBD4DA;
-  --mark:#F2C200;        /* safety yellow */
-  --mark-ink:#10242C;
-  --link:#0B5C7A;
-  --band:#1F4E5F;
-  --band-ink:#F2F7F9;
-  --band-soft:#B9D0D9;
+  --bg:#FFE9CF;          /* warm peach-beige */
+  --surface:#FFFAF3;
+  --ink:#3A281C;         /* warm brown ink */
+  --muted:#7B6350;
+  --line:#F2CDA2;
+  --mark:#FFAE5E;        /* light orange */
+  --mark-ink:#3A281C;
+  --soft:#FFCF98;        /* pale orange */
+  --link:#B2531A;
   --display:'Archivo','Arial Narrow',Arial,sans-serif;
   --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0C171C;--surface:#13242B;--ink:#E9F0F3;--muted:#9DB0B8;--line:#26404A;--mark:#F2C200;--mark-ink:#10242C;--link:#6FC4E4;--band:#173F4C;--band-ink:#EAF2F5;--band-soft:#9DBBC7;color-scheme:dark}}
+  --bg:#2B1B11;--surface:#33241A;--ink:#F7EBDC;--muted:#CDB59D;--line:#4C3828;--mark:#F8B26A;--mark-ink:#2A1C12;--soft:#5A3B22;--link:#FFB878;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0C171C;--surface:#13242B;--ink:#E9F0F3;--muted:#9DB0B8;--line:#26404A;--mark:#F2C200;--mark-ink:#10242C;--link:#6FC4E4;--band:#173F4C;--band-ink:#EAF2F5;--band-soft:#9DBBC7;color-scheme:dark}
+  --bg:#2B1B11;--surface:#33241A;--ink:#F7EBDC;--muted:#CDB59D;--line:#4C3828;--mark:#F8B26A;--mark-ink:#2A1C12;--soft:#5A3B22;--link:#FFB878;color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -143,6 +141,43 @@ dialog#lb button{position:absolute;top:-14px;right:-14px;font:inherit;font-famil
   .edu li{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* warm refresh */
+.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mark);margin-right:8px}
+.hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) 240px}
+.hero::before{content:"";position:absolute;right:40px;top:-10px;width:340px;height:340px;border-radius:50%;background:var(--soft);opacity:.7;z-index:-1}
+.hero .status{border-radius:999px;padding:8px 18px}
+.photo{position:relative;isolation:isolate}
+.photo img{border:0;border-radius:120px 120px 12px 12px;aspect-ratio:1/1.2;box-shadow:14px 14px 0 var(--mark)}
+.photo figcaption{margin-top:24px}
+section h2::after{content:"";display:block;width:56px;height:6px;border-radius:99px;background:var(--mark);margin-top:10px}
+.facts li{border-radius:999px;padding:6px 14px;border-color:var(--line)}
+.skillgrid h3{border-bottom:2px solid var(--mark)}
+.skillgrid li::before{width:8px;height:8px;border:0;border-radius:50%;background:var(--mark)}
+.vid,.poster,.crow{border-radius:16px;box-shadow:0 10px 26px -18px rgba(120,70,20,.5)}
+.frame{border-radius:12px;overflow:hidden}
+.poster button.thumb{border-radius:10px;overflow:hidden}
+.watch,button.copy{border-radius:999px;padding:8px 16px}
+.watch:hover,button.copy:hover{background:var(--mark);color:var(--mark-ink)}
+.top nav a:hover{border-bottom-color:var(--mark)}
+@media (max-width:760px){.hero::before{display:none}.hero{grid-template-columns:1fr}}
+
+/* lively background: warm glows over the peach ground */
+body{background-image:
+  radial-gradient(640px 640px at 0% 0%,rgba(255,170,90,.38),transparent 70%),
+  radial-gradient(700px 700px at 100% 28%,rgba(255,200,130,.5),transparent 70%),
+  radial-gradient(760px 760px at 8% 100%,rgba(255,160,100,.3),transparent 70%);
+  background-attachment:fixed}
+.top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero::before{opacity:.85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:
+  radial-gradient(640px 640px at 0% 0%,rgba(255,140,60,.22),transparent 70%),
+  radial-gradient(700px 700px at 100% 28%,rgba(255,170,90,.16),transparent 70%),
+  radial-gradient(760px 760px at 8% 100%,rgba(255,120,60,.16),transparent 70%)}}
+:root[data-theme="dark"] body{background-image:
+  radial-gradient(640px 640px at 0% 0%,rgba(255,140,60,.22),transparent 70%),
+  radial-gradient(700px 700px at 100% 28%,rgba(255,170,90,.16),transparent 70%),
+  radial-gradient(760px 760px at 8% 100%,rgba(255,120,60,.16),transparent 70%)}
 </style>
 
 <header class="top">
@@ -170,13 +205,14 @@ dialog#lb button{position:absolute;top:-14px;right:-14px;font:inherit;font-famil
   <section id="about" class="about">
     <div class="label">About</div>
     <div>
-      <h2>I know how products get made, packed and delivered</h2>
-      <p class="lede">I'm a Business Administration student who has also worked for over two years in production, warehouse and order fulfillment.</p>
-      <p>I've run industrial mixing equipment and prepared orders for dispatch, so I understand what happens before a product reaches a customer. I'm comfortable with Microsoft Office, data entry, customer service and English communication, and I can juggle several tasks at once.</p>
+      <h2>Learning how businesses grow and reach customers</h2>
+      <p class="lede">I'm a 4th-year Business Administration student, majoring in Marketing Management, at Global Reciprocal Colleges.</p>
+      <p>My course is teaching me how businesses plan, promote and sell their products and services. I put that into practice by editing promotional videos, advertisement posters and logo designs, some for real businesses and some as practice work.</p>
+      <p>I also bring work experience in order fulfillment and production, so I understand what happens before a product reaches a customer. I'm comfortable with Microsoft Office, data entry, customer service and English communication.</p>
       <p>I'm seeking an opportunity to gain hands-on experience in a professional setting, enhance my skills, expand my knowledge and learn from others, so I can strengthen my work ethic and prepare for future career opportunities.</p>
       <ul class="facts" aria-label="At a glance">
         <li>4th-year BSBA, Marketing Management</li>
-        <li>2+ years in operations roles</li>
+        <li>Video, poster and logo design</li>
         <li>Based in Caloocan City</li>
       </ul>
     </div>
